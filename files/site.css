@@ -8,6 +8,22 @@
   --soft: #f7f9f9;
 }
 
+@font-face {
+  font-family: "Lato";
+  src: url("fonts/lato-regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lato";
+  src: url("fonts/lato-bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -20,7 +36,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Lato", "Segoe UI", Arial, sans-serif;
   font-size: 16px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
@@ -67,7 +83,7 @@ iframe {
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  max-width: 1080px;
+  max-width: 1280px;
   height: auto;
   margin: 0 auto;
   padding: 28px 24px 18px;
@@ -113,7 +129,7 @@ iframe {
 
 #navigation {
   width: 100%;
-  max-width: 1080px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 0 24px 24px;
   border-bottom: 1px solid var(--line);
@@ -181,7 +197,7 @@ iframe {
 .wsite-section-content,
 .container {
   width: 100%;
-  max-width: 1080px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 44px 24px 64px;
   box-sizing: border-box;
@@ -238,7 +254,7 @@ div.paragraph,
 p,
 .wsite-content-title,
 .wsite-section-elements p {
-  max-width: 760px;
+  max-width: 1180px;
   margin: 0 0 1.15em;
   color: var(--ink);
   font-size: 16px;
