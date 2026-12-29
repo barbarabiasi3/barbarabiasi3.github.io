@@ -1,0 +1,195 @@
+/* Type, paper, ink, and the blue-green of the portrait */
+@font-face {
+  font-family: "DM Sans";
+  font-weight: 400;
+  font-style: normal;
+  src: url("dm-sans.woff") format("woff");
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  font-weight: 400;
+  font-style: italic;
+  src: url("dm-sans-italic.woff") format("woff");
+  font-display: swap;
+}
+:root {
+  --paper: #fcfdfc;
+  --ink: #2e4048;
+  --secondary: #52696f;
+  --dark-teal: #224e55;
+  --link: #076f70;
+  --accent: #d7eae8;
+  --rule: #d4e0df;
+  --width: min(83vw, 67rem);
+}
+* { box-sizing: border-box }
+html { background:var(--paper); color:var(--ink); -webkit-text-size-adjust:100%; scrollbar-gutter:stable }
+body { margin:0; font:400 1.1rem/1.53 "DM Sans",system-ui,sans-serif; -webkit-font-smoothing:antialiased; letter-spacing:-.009em }
+header, main { width:var(--width); margin-inline:auto }
+a { color:var(--link); text-decoration-color:#8bb5b3; text-decoration-thickness:1px; text-underline-offset:.2em }
+a:hover { color:#10484d; text-decoration-color:currentColor }
+a:focus-visible, summary:focus-visible { outline:2px solid var(--link); outline-offset:4px }
+::selection { color:#163d43; background:#cbe7e2 }
+h1,h2,h3,p,figure,ul,li,dl,dd,dt { padding:0; margin:0; font-weight:400 }
+ul { list-style:none }
+h1,h2,h3 { color:var(--dark-teal); text-wrap:pretty }
+h1 { font-size:clamp(2.35rem,3.8vw,3.1rem); line-height:1.13; letter-spacing:-.04em }
+h2 { font-size:1.41rem; line-height:1.3; letter-spacing:-.024em }
+h3 { font-size:1.29rem; line-height:1.36; letter-spacing:-.021em }
+header { display:flex; align-items:center; justify-content:space-between; gap:1.2rem; padding:2.55rem 0 2.15rem; border-bottom:1px solid var(--rule) }
+.name { color:var(--dark-teal); font-size:clamp(2rem,3.45vw,2.85rem); line-height:1.15; letter-spacing:-.045em; text-decoration:none; white-space:nowrap; margin-left:-.04em }
+nav { display:flex; gap:clamp(1.45rem,2.65vw,2.46rem); align-items:baseline; margin-top:.4rem }
+nav a { font-size:1.06rem; color:#405c63; text-decoration:none; padding:.45rem 0; letter-spacing:-.017em }
+nav a:hover, nav a[aria-current] { color:var(--link); text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:.47rem }
+.links { display:flex; flex-wrap:wrap; align-items:baseline; gap:.68rem 1.85rem }
+.links a { font-size:1.06rem; letter-spacing:-.016em; white-space:nowrap; text-decoration:none; border-bottom:1px solid #78aaa9; line-height:1.6 }
+.links a:hover { border-color:currentColor; box-shadow:0 1px 0 currentColor }
+/* The homepage has one reading column and the original square portrait. */
+.profile {
+  display:grid; grid-template-columns:52% 36.5%;
+  grid-template-areas:"role photo" "bio photo" "links photo";
+  justify-content:space-between; align-content:center; padding-right:3.6%;
+  margin:clamp(4.4rem,10.4vh,7.25rem) 0 5.5rem;
+}
+.role { grid-area:role; align-self:end }
+.role h1 { font-size:clamp(1.55rem,2.43vw,2.02rem); line-height:1.28; letter-spacing:-.032em; color:var(--dark-teal) }
+.role p { font-size:clamp(1.3rem,2vw,1.66rem); line-height:1.34; letter-spacing:-.029em; margin-top:.28rem }
+.role a { text-decoration:none }
+.role a:hover { text-decoration:underline; text-decoration-thickness:1px }
+.bio { grid-area:bio; align-self:center; font-size:clamp(1.115rem,1.46vw,1.205rem); line-height:1.54; letter-spacing:-.015em; max-width:32rem; margin-top:1.8rem; text-wrap:pretty }
+.bio p+p { margin-top:.91em }
+.profile .links { grid-area:links; align-self:start; margin-top:2.05rem }
+.email { user-select:all; -webkit-user-select:all; white-space:nowrap; color:var(--ink) }
+.profile .email { font-size:1.06rem; letter-spacing:-.016em; line-height:1.6 }
+.portrait { position:relative; isolation:isolate; grid-area:photo; align-self:center; width:100% }
+.portrait::before { content:""; position:absolute; z-index:-1; inset:-10% -10% -10% 42%; background:var(--accent) }
+.portrait img { display:block; width:100%; height:auto; aspect-ratio:1; border-radius:3px }
+/* Inside pages */
+.page { padding:clamp(2.7rem,5vw,4.2rem) 0 6rem }
+.pagehead { display:flex; flex-wrap:wrap; gap:1.35rem; justify-content:space-between; align-items:baseline; padding-bottom:clamp(2.1rem,3.8vw,3.2rem) }
+.group { border-top:1px solid var(--rule); padding:2.15rem 0 2.65rem; display:grid; grid-template-columns:23.8% minmax(0,1fr); gap:5%; align-items:start; scroll-margin-top:1.5rem }
+.group h2 { color:var(--link); text-wrap:balance }
+.group > :last-child { min-width:0 }
+.group li { text-wrap:pretty }
+.group li + li { margin-top:2rem }
+.papers h3 a,.press h3 a { text-decoration:none; color:#215d61 }
+.papers h3 a:hover,.press h3 a:hover { text-decoration:underline; text-decoration-thickness:1px; color:var(--link) }
+.authors, .journal { font-size:1.03rem; line-height:1.5; margin-top:.23rem }
+.authors { color:var(--secondary) }
+.authors a { color:inherit; text-decoration:none }
+.authors a:hover { text-decoration:underline; color:var(--link) }
+.journal { color:var(--ink) }
+.note { font-size:.955rem; margin-top:.42rem; color:var(--secondary) }
+.resources { display:flex; flex-wrap:wrap; gap:.35rem 1.25rem; font-size:.965rem; margin-top:.54rem }
+.resources a { text-decoration-color:#98bfbc; white-space:nowrap }
+summary { cursor:pointer; color:var(--link); width:fit-content }
+summary::marker { font-size:.8em }
+summary:hover { color:var(--dark-teal) }
+.to-top { display:block; text-align:right; font-size:1rem; margin-top:1rem }
+.timeline { display:grid; grid-template-columns:9.15rem 1fr; gap:1.45rem 1.3rem; line-height:1.5 }
+.timeline dt, .press time { font-size:1.03rem; color:var(--secondary); font-variant-numeric:tabular-nums }
+.timeline dd { text-wrap:pretty }
+.timeline dd span, .course-meta { display:block; margin-top:.2rem; font-size:1.02rem; color:var(--secondary) }
+.course summary { list-style:none; position:relative; padding-right:2.4rem; width:100% }
+.course summary::-webkit-details-marker { display:none }
+.course summary::after { content:"+"; position:absolute; right:.35rem; top:0; font-size:1.45rem; line-height:1.14; color:var(--link) }
+.course[open] summary::after { content:"−" }
+.course-title { display:block; font-size:1.33rem; letter-spacing:-.021em; line-height:1.32; color:var(--dark-teal) }
+.course summary:hover .course-title { color:var(--link) }
+.course p { margin:1.1rem 1rem 0 0; line-height:1.62; max-width:67ch; font-size:1.06rem }
+.courses li + li { margin-top:1.5rem; border-top:1px solid var(--rule); padding-top:1.5rem }
+.press li { display:grid; grid-template-columns:23.8% 1fr; gap:5%; padding:1.65rem 0; border-top:1px solid var(--rule); align-items:baseline }
+.press p { color:var(--secondary); font-size:1.03rem; margin-top:.2rem }
+.press time { grid-column:1; grid-row:1 }
+.press h3 { font-size:1.235rem }
+address { font-size:1.16rem; line-height:1.63; font-style:normal }
+address a { display:inline-block }
+address p+a { margin-top:1rem; font-size:1.06rem }
+@media (min-width:851px) {
+  .research .group h2 { position:sticky; top:2rem }
+}
+@media (max-width:1120px) {
+  :root { --width:87vw }
+  .profile { grid-template-columns:55.5% 37%; margin-top:clamp(4.75rem,10vh,8rem) }
+  .bio { line-height:1.52 }
+  .links { gap:.7rem 1.3rem }
+  .links a { font-size:1rem }
+  .timeline { grid-template-columns:9.15rem 1fr; column-gap:.5rem }
+}
+@media (max-width:930px) {
+  :root { --width:89vw }
+  .name { font-size:1.95rem }
+  nav { gap:1.35rem; margin-top:.2rem }
+  nav a { font-size:1rem }
+  header { padding:2rem 0 1.8rem }
+  .profile { grid-template-columns:55.5% 37.5%; padding-right:3.5%; margin-top:4.65rem }
+  .role h1 { font-size:2.75vw }
+  .role p { font-size:2.42vw }
+  .bio { font-size:1.065rem; margin-top:1.45rem }
+  .profile .links { margin-top:1.55rem }
+  .links { gap:.6rem 1.15rem }
+  .group h2 { font-size:1.25rem }
+}
+@media (max-width:805px) {
+  :root { --width:min(87vw,36rem) }
+  header { flex-direction:column; align-items:flex-start; gap:.9rem; padding:1.8rem 0 1.05rem }
+  .name { font-size:clamp(2.1rem,9vw,2.7rem) }
+  nav { width:100%; justify-content:space-between; gap:.4rem; margin:0 }
+  nav a { font-size:clamp(.94rem,3.98vw,1.09rem); letter-spacing:-.02em; padding:.45rem 0 }
+  nav a[aria-current],nav a:hover { text-underline-offset:.32rem }
+  .profile { grid-template-columns:1fr; grid-template-areas:"role" "photo" "bio" "links"; margin:2.05rem 0 3.4rem; padding:0 }
+  .role h1 { font-size:clamp(1.26rem,5.24vw,1.7rem) }
+  .role p { font-size:clamp(1.17rem,4.92vw,1.5rem); margin-top:.16rem }
+  .portrait { width:min(84%,21rem); margin:2.7rem 0 2.6rem; justify-self:center }
+  .portrait::before { inset:-6.5% -9.45% -6.5% 42% }
+  .bio { font-size:1.105rem; margin:0; max-width:none; line-height:1.54 }
+  .profile .links { margin-top:1.55rem; gap:.85rem 1.45rem }
+  .links a { font-size:1rem }
+  .page { padding:2.05rem 0 3rem }
+  h1 { font-size:2.38rem }
+  .pagehead { display:block; padding-bottom:2rem }
+  .pagehead .links { margin-top:1rem }
+  .group { display:block; padding:1.7rem 0 2rem }
+  .group h2 { margin-bottom:1.45rem; font-size:1.35rem; text-wrap:initial }
+  h3,.course-title { font-size:1.17rem }
+  .authors,.journal,.course-meta,.timeline dt,.timeline dd span { font-size:1rem }
+  .group li + li { margin-top:1.72rem }
+  .press li { display:flex; flex-direction:column; gap:.22rem; padding-block:1.35rem }
+  .press time { order:-1; font-size:.96rem }
+  .press h3 { font-size:1.15rem }
+  .course p { font-size:1.025rem; margin-right:0 }
+  .timeline { display:block }
+  .timeline dd { margin-top:.25rem; font-size:1.05rem }
+  .timeline dt:not(:first-child) { margin-top:1.35rem }
+  address { font-size:1.075rem }
+}
+@media (max-width:510px) {
+  nav .to-index { display:none }
+  .profile .links { gap:.55rem 1.45rem }
+}
+@media (max-width:1120px) {
+  .profile .email { font-size:1rem }
+}
+@media (max-width:526px), (min-width:806px) and (max-width:956px) {
+  .profile .email { flex-basis:100% }
+  .profile .links { row-gap:.55rem }
+}
+@media (max-width:365px) {
+  :root { --width:90vw }
+  nav a { font-size:.905rem }
+  .role h1 { font-size:5.45vw }
+  .role p { font-size:5.1vw }
+  .profile .links a { font-size:.95rem }
+}
+@media (max-width:319px) {
+  nav { flex-wrap:wrap; justify-content:flex-start; gap:.1rem 1rem }
+  .role h1,.role p { font-size:1.06rem }
+}
+@media print {
+  header { padding-top:0 }
+  nav, .to-top { display:none }
+  .group, .press li, .timeline { display:block }
+  .group h2 { margin-bottom:1em; position:static !important }
+  .group li,.press li,.timeline dd { break-inside:avoid }
+}
