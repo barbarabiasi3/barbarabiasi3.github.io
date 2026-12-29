@@ -81,7 +81,7 @@ iframe {
 #site-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   width: 100%;
   max-width: 1280px;
   height: auto;
@@ -135,7 +135,7 @@ iframe {
   border-bottom: 1px solid var(--line);
   overflow: visible;
   white-space: normal;
-  text-align: left;
+  text-align: center;
   background: var(--paper);
   font-size: 14px;
   line-height: 1.4;
@@ -151,6 +151,7 @@ iframe {
 .wsite-menu-default {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 4px;
   width: 100%;
   margin: 0;
@@ -362,6 +363,13 @@ li {
     padding: 16px 18px 12px;
   }
 
+  .nav-toggle {
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
   .site-name {
     font-size: 24px;
   }
@@ -384,10 +392,11 @@ li {
   #navigation ul {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: center;
   }
 
   #navigation a {
-    width: 100%;
+    width: auto;
     padding: 10px;
   }
 
